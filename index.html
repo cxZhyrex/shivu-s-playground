@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d20">
+  <title>Shivu's Playground 🎮</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="galaxy">
+  <div class="doodles" aria-hidden="true">
+    <span>✦</span><span>♡</span><span>✧</span><span>🎮</span><span>☻</span>
+    <span>✦</span><span>⚡</span><span>♡</span><span>✧</span><span>★</span>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">✦</span><span id="brandName">Shivu's Playground</span><b>🎮</b></a>
+    <div class="top-actions"><span class="online"><i></i> ARCADE ONLINE</span><button class="icon-btn" id="settingsToggle" aria-label="Open settings">⚙</button></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-head"><div><small class="eyebrow">YOUR ARCADE</small><h2>Customize</h2></div><button class="icon-btn close-settings" id="settingsClose" aria-label="Close settings">×</button></div>
+      <label class="field-label" for="arcadeName">Arcade name</label>
+      <input id="arcadeName" maxlength="28" value="Shivu's Playground" placeholder="Name your arcade">
+      <div class="field-label">Choose your vibe</div>
+      <div class="themes" id="themes">
+        <button class="theme-choice active" data-theme="galaxy"><i class="swatch galaxy"></i><span>Purple Galaxy</span></button>
+        <button class="theme-choice" data-theme="blue"><i class="swatch blue"></i><span>Cyber Blue</span></button>
+        <button class="theme-choice" data-theme="pink"><i class="swatch pink"></i><span>Bubblegum Pink</span></button>
+        <button class="theme-choice" data-theme="forest"><i class="swatch forest"></i><span>Pixel Forest</span></button>
+        <button class="theme-choice" data-theme="sunset"><i class="swatch sunset"></i><span>Sunset Orange</span></button>
+        <button class="theme-choice" data-theme="gold"><i class="swatch gold"></i><span>Golden Arcade</span></button>
+      </div>
+      <label class="field-label" for="accentColor">Custom accent colour</label>
+      <div class="color-row"><input type="color" id="accentColor" value="#a78bfa"><span>Make it yours ✨</span></div>
+      <div class="sidebar-tip"><span>💡</span><p><b>Pro tip</b><br>Play all three games to build your high score. Your score stays on this device.</p></div>
+    </aside>
+
+    <section class="content">
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> WELCOME TO THE ARCADE</div>
+          <h1>Ready, player <span>one?</span></h1>
+          <p>Pick a game, beat your best, and make some memories. The arcade is yours.</p>
+          <a href="#games" class="primary-btn">Explore games <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="gamepad">🎮</div><span class="art-star s1">✦</span><span class="art-star s2">✧</span><span class="art-star s3">★</span></div>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card score-card"><div class="stat-icon">🏆</div><div><small>TOTAL SCORE</small><div class="score-line"><strong id="score">100</strong><span>PTS</span></div></div><button id="resetScore" class="reset-btn" title="Reset score">↻</button></div>
+        <div class="stat-card"><div class="stat-icon">🎯</div><div><small>GAMES PLAYED</small><strong id="gamesPlayed">0</strong></div></div>
+        <div class="stat-card"><div class="stat-icon">🔥</div><div><small>ARCADE RANK</small><strong id="rank">Rookie</strong></div></div>
+      </section>
+
+      <section class="games-section" id="games">
+        <div class="section-heading"><div><div class="eyebrow">CHOOSE YOUR CHALLENGE</div><h2>Mini games <span>for big fun.</span></h2></div><span class="game-count">03 GAMES AVAILABLE</span></div>
+        <div class="game-grid">
+          <article class="game-card" data-game="reflex"><div class="card-top"><div class="game-emoji reflex-bg">⚡</div><span class="difficulty">QUICK PLAY</span></div><h3>Reflex Rush</h3><p>Test your reaction speed. Wait for green, then tap as fast as you can!</p><div class="card-bottom"><span>⏱️ &nbsp;1–2 min</span><button class="play-btn" data-open="reflex">Play now <b>↗</b></button></div></article>
+          <article class="game-card" data-game="memory"><div class="card-top"><div class="game-emoji memory-bg">🧠</div><span class="difficulty">BRAIN TRAIN</span></div><h3>Memory Match</h3><p>Flip the cards, find all six pairs, and see how sharp your memory is.</p><div class="card-bottom"><span>🃏 &nbsp;2–4 min</span><button class="play-btn" data-open="memory">Play now <b>↗</b></button></div></article>
+          <article class="game-card" data-game="number"><div class="card-top"><div class="game-emoji number-bg">🔢</div><span class="difficulty">THINK FAST</span></div><h3>Number Quest</h3><p>Can you guess the secret number from 1 to 10 in just three tries?</p><div class="card-bottom"><span>🎲 &nbsp;1 min</span><button class="play-btn" data-open="number">Play now <b>↗</b></button></div></article>
+        </div>
+      </section>
+
+      <section class="challenge-strip"><div class="challenge-icon">🚀</div><div><small>YOUR DAILY REMINDER</small><h3>One more round. One more high score.</h3><p>Every attempt makes you better. Keep the streak alive!</p></div><span class="challenge-spark">✦</span></section>
+      <footer>MADE FOR FUN <span>✦</span> POWERED BY YOUR SKILLS <span>✦</span> NO PAY-TO-WIN, JUST PLAY.</footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="game-modal"><button class="modal-close" id="modalClose" aria-label="Close game">×</button><div class="eyebrow" id="modalEyebrow">ARCADE GAME</div><h2 id="modalTitle">Reflex Rush</h2><p class="modal-instructions" id="modalInstructions"></p><div id="gameArea"></div><div class="game-feedback" id="feedback" aria-live="polite">Let's play!</div></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
